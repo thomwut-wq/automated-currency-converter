@@ -19,7 +19,7 @@ function CurrencySelect({ id, label, value, onChange, currencies }) {
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-300"
       >
         {currencies.map((code) => (
           <option key={code} value={code}>
@@ -78,23 +78,24 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-full items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-slate-100 p-4">
-      <main className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl ring-1 ring-slate-200 sm:p-8">
-        <header className="mb-6 text-center">
-          <h1 className="text-2xl font-bold text-slate-900">
+    <div className="flex min-h-full items-center justify-center bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200 p-4">
+      <main className="w-full max-w-md overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-slate-300">
+        <header className="bg-slate-900 px-6 py-6 text-center sm:px-8">
+          <h1 className="text-2xl font-semibold tracking-tight text-white">
             Currency Converter
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-300">
             Instant conversion using live exchange rates
           </p>
         </header>
+        <div className="p-6 sm:p-8">
 
         {status === 'loading' && (
           <div
             role="status"
             className="flex flex-col items-center gap-3 py-12 text-slate-500"
           >
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-indigo-500" />
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-slate-700" />
             <span>Loading exchange rates…</span>
           </div>
         )}
@@ -124,7 +125,7 @@ export default function App() {
                 min="0"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-lg text-slate-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-lg text-slate-900 shadow-sm focus:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-300"
               />
             </div>
 
@@ -141,7 +142,7 @@ export default function App() {
                 onClick={swap}
                 aria-label="Swap currencies"
                 title="Swap currencies"
-                className="mb-1 shrink-0 rounded-lg border border-slate-300 bg-slate-50 p-2 text-slate-600 transition hover:bg-indigo-50 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="mb-1 shrink-0 rounded-lg border border-slate-300 bg-slate-50 p-2 text-slate-600 transition hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-slate-300"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -166,13 +167,13 @@ export default function App() {
               />
             </div>
 
-            <div className="rounded-xl bg-slate-50 p-5 text-center">
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-5 text-center">
               <p className="text-sm text-slate-500">
                 {formatAmount(Number(amount) || 0)} {from} =
               </p>
               <p
                 data-testid="result"
-                className="mt-1 text-3xl font-bold text-indigo-600"
+                className="mt-1 text-3xl font-bold text-slate-900"
               >
                 {formatAmount(result)} {to}
               </p>
@@ -188,6 +189,7 @@ export default function App() {
             </p>
           </div>
         )}
+        </div>
       </main>
     </div>
   )
