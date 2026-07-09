@@ -26,8 +26,8 @@ describe('<App />', () => {
   it('shows a converted result once rates load', async () => {
     render(<App />)
     const result = await screen.findByTestId('result')
-    // Default 1 USD -> EUR at rate 0.5
-    await waitFor(() => expect(result).toHaveTextContent(/0\.50 EUR/))
+    // Default 1 USD -> EUR at rate 0.5 (flag emoji may appear between)
+    await waitFor(() => expect(result).toHaveTextContent(/0\.50.*EUR/))
   })
 
   it('swaps currencies when the swap button is clicked', async () => {
@@ -35,7 +35,7 @@ describe('<App />', () => {
     await screen.findByTestId('result')
     fireEvent.click(screen.getByRole('button', { name: /swap currencies/i }))
     const result = screen.getByTestId('result')
-    // Now 1 EUR -> USD at rate 2
-    await waitFor(() => expect(result).toHaveTextContent(/2\.00 USD/))
+    // Now 1 EUR -> USD at rate 2 (flag emoji may appear between)
+    await waitFor(() => expect(result).toHaveTextContent(/2\.00.*USD/))
   })
 })
